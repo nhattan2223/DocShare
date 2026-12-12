@@ -68,6 +68,13 @@
   @include('partials.flash')
   @yield('content')
 </main>
+<footer class="border-top py-4">
+  <div class="container-xxl d-flex flex-wrap justify-content-center gap-3 small">
+    <span class="text-body-secondary">DocShare</span>
+    <a href="{{ route('privacy') }}">Chính sách quyền riêng tư</a>
+    <a href="{{ route('terms') }}">Điều khoản sử dụng</a>
+  </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
 </body>
