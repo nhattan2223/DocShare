@@ -25,7 +25,8 @@ class DocumentUploadTargetTest extends TestCase
         $course = Course::create(['name' => 'Đại số', 'university_id' => $school->id, 'subject_id' => $subject->id]);
 
         $this->actingAs($user)->get(route('documents.create'))->assertOk()
-            ->assertSee('list="university-options"', false)->assertSee('list="course-options"', false)
+            ->assertSee('aria-controls="university-options"', false)->assertSee('aria-controls="course-options"', false)
+            ->assertSee('Chọn lại từ danh sách')
             ->assertDontSee('Học phần chưa có');
         $this->getJson(route('ajax.courses', $school))->assertJsonPath('0.name', $course->name);
         $this->getJson(route('ajax.courses', $other))->assertExactJson([]);
