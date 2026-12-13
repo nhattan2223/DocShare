@@ -12,14 +12,20 @@
 </div>
 <div class="list-group">
   @forelse ($items as $n)
-    <a href="{{ route('notifications.open', $n->id) }}" class="list-group-item list-group-item-action d-flex gap-3 {{ $n->read_at ? '' : 'bg-primary-subtle' }}">
+    <div class="list-group-item d-flex gap-3 {{ $n->read_at ? '' : 'bg-primary-subtle' }}">
       <i class="bi {{ $icons[$n->type] ?? 'bi-bell' }} fs-4 text-primary"></i>
       <div class="flex-grow-1">
         <div class="{{ $n->read_at ? '' : 'fw-bold' }}">{{ $n->title }}</div>
         <div class="small text-body-secondary">{{ $n->message }}</div>
+        @unless ($n->read_at)
+          <form method="POST" action="{{ route('notifications.read', $n->id) }}" class="mt-1">
+            @csrf
+            <button class="btn btn-sm btn-outline-secondary">Đánh dấu đã đọc</button>
+          </form>
+        @endunless
       </div>
       <div class="small text-body-secondary text-nowrap">{{ $n->created_at->diffForHumans() }}</div>
-    </a>
+    </div>
   @empty
     <div class="list-group-item text-body-secondary">Bạn chưa có thông báo nào.</div>
   @endforelse
