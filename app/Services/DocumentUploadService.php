@@ -106,6 +106,19 @@ class DocumentUploadService
     {
         $mode = $d['mode'] ?? '';
 
+        if (isset($d['university_name'], $d['course_name'])) {
+            $uni = University::active()->where('name', $d['university_name'])->first();
+            $course = $uni?->courses()->active()->where('name', $d['course_name'])->first();
+
+            return [
+                'university_id' => $uni?->id,
+                'course_id' => $course?->id,
+                'custom_university_name' => $uni ? null : $d['university_name'],
+                'custom_course_name' => $course ? null : $d['course_name'],
+                'status' => $course ? 'approved' : 'pending',
+            ];
+        }
+
         if ($mode === 'existing') {
             $uni = University::active()->find($d['university_id'] ?? null);
             $course = Course::selectable()->find($d['course_id'] ?? null);

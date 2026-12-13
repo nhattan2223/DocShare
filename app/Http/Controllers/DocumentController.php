@@ -20,16 +20,21 @@ class DocumentController extends Controller
 
     public function store(Request $r, DocumentUploadService $svc)
     {
-        $this->clean($r, ['title', 'custom_university_name', 'custom_course_name']);
-        $data = $r->validate([
+        $this->clean($r, ['title', 'university_name', 'course_name', 'custom_university_name', 'custom_course_name']);
+        $targetRules = $r->hasAny(['university_name', 'course_name']) ? [
+            'university_name' => ['required', 'string', 'max:191'],
+            'course_name'     => ['required', 'string', 'max:191'],
+        ] : [
             'mode'                   => ['required', 'in:existing,new_course,new_university'],
-            'title'                  => ['required', 'string', 'max:255'],
-            'description'            => ['nullable', 'string', 'max:2000'],
             'university_id'          => ['required_if:mode,existing,new_course', 'nullable', 'integer'],
             'course_id'              => ['required_if:mode,existing', 'nullable', 'integer'],
             'custom_university_name' => ['required_if:mode,new_university', 'nullable', 'string', 'max:191'],
             'custom_course_name'     => ['required_if:mode,new_course,new_university', 'nullable', 'string', 'max:191'],
-            'file'                   => ['required', 'file', 'max:20480'],
+        ];
+        $data = $r->validate($targetRules + [
+            'title'       => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'file'        => ['required', 'file', 'max:20480'],
         ]);
 
         try {
