@@ -78,8 +78,10 @@ class RequestOfferService
         if ($count >= config('docshare.max_offers_per_request'))
             throw new RequestException('Bạn đã gửi tối đa ' . config('docshare.max_offers_per_request') . ' file cho yêu cầu này.');
 
-        // T2: chỉ so với offer pending/accepted của cùng yêu cầu; file đã bị từ chối thì gửi lại được
-        if (RequestOffer::where('request_id', $requestId)->where('file_hash', $hash)->whereIn('status', ['pending', 'accepted'])->exists())
+        $previousStatus = RequestOffer::where('request_id', $requestId)->where('file_hash', $hash)->latest('id')->value('status');
+        if ($previousStatus === 'rejected')
+            throw new RequestException('File này đã bị từ chối trong yêu cầu này. Vui lòng chọn file khác.');
+        if ($previousStatus !== null)
             throw new RequestException('File này đã được gửi cho yêu cầu này.');
         return $req;
     }
