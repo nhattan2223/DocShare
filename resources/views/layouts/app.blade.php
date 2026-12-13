@@ -8,7 +8,7 @@
     'admin' => [['/admin','Tổng quan'],['/admin/universities','Trường'],['/admin/subjects','Môn chung'],['/admin/courses','Học phần'],['/admin/documents/pending','Chờ duyệt'],['/admin/documents','Tài liệu'],['/admin/users','Tài khoản'],['/admin/statistics','Thống kê']],
     'manager' => [['/manager/documents','Chờ duyệt'],['/manager/documents/history','Lịch sử duyệt'],['/manager/courses','Học phần'],['/manager/statistics','Thống kê']],
     null => [['/','Trang chủ'],['/documents','Thư viện']],
-    default => [['/','Trang chủ'],['/documents','Thư viện'],['/requests','Yêu cầu'],['/collections','Bộ sưu tập'],['/documents/mine','Tài liệu đã tải lên']],
+    default => [['/','Trang chủ'],['/documents','Thư viện'],['/requests','Yêu cầu'],['/collections','Bộ sưu tập'],['/documents/mine','Tài liệu đã tải lên'],['/documents/unlocked','Tài liệu đã mở khóa']],
   };
   // Chỉ tô sáng MỘT mục: mục có đường dẫn khớp dài nhất
   $cur = '/' . ltrim(request()->path(), '/');

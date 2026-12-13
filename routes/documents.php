@@ -7,6 +7,7 @@ Route::middleware(['auth', 'verified', 'role:user'])->group(function () {
     Route::get('/documents/create', [DocumentController::class, 'create'])->name('documents.create');
     Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:10,1')->name('documents.store');
     Route::get('/documents/mine', [DocumentController::class, 'mine'])->name('documents.mine');
+    Route::get('/documents/unlocked', [UnlockController::class, 'index'])->name('documents.unlocked');
 
     Route::get('/documents/{document}/edit', [DocumentController::class, 'edit'])->name('documents.edit');
     Route::put('/documents/{document}', [DocumentController::class, 'update'])->name('documents.update');

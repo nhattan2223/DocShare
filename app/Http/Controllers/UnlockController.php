@@ -4,12 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\{InsufficientCreditException, UnlockException};
 use App\Models\Document;
+use App\Models\Unlock;
 use App\Services\UnlockService;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class UnlockController extends Controller
 {
+    public function index(Request $request)
+    {
+        $unlocks = Unlock::with('document:id,title,status')->where('user_id', $request->user()->id)
+            ->orderByDesc('created_at')->orderByDesc('id')->paginate(20);
+
+        return view('documents.unlocked', compact('unlocks'));
+    }
+
     public function store(Request $r, Document $document, UnlockService $svc)
     {
         try {
