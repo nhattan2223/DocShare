@@ -51,6 +51,8 @@ class DocumentRequestService
 
     private function rejectPending(int $requestId, string $reason): void
     {
+        DB::table('request_offer_previews')->whereIn('offer_id',
+            RequestOffer::select('id')->where('request_id', $requestId))->delete();
         RequestOffer::where('request_id', $requestId)->where('status', 'pending')
             ->update(['status' => 'rejected', 'reject_reason' => $reason, 'decided_at' => now()]);
     }

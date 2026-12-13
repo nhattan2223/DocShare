@@ -33,9 +33,14 @@
       <td><span class="badge {{ $ol[$o->status][1] }}">{{ $ol[$o->status][0] }}</span>
         @if ($o->status==='rejected' && $o->reject_reason)<div class="small text-body-secondary">{{ $o->reject_reason }}</div>@endif</td>
       <td class="text-end">
-        @if ($o->hasFile())
-          <a class="btn btn-sm btn-outline-primary" href="{{ route('offers.download', $o) }}" title="Tải file"><i class="bi bi-download"></i></a>
-        @else <span class="small text-body-secondary">File đã được xóa</span>@endif
+        @if (!$o->hasFile())
+          <span class="small text-body-secondary">File đã được xóa</span>
+        @elseif ($o->status === 'accepted')
+          <a class="btn btn-sm btn-outline-primary" href="{{ route('offers.download', $o) }}"><i class="bi bi-download"></i> Tải file gốc</a>
+        @elseif ($o->status === 'pending' && $openNow)
+          <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#offerPreview"
+            data-preview="{{ route('offers.preview', $o) }}" data-filename="{{ $o->original_name }}">Xem trước</button>
+        @endif
         @if ($o->status === 'pending' && $openNow)
           <form method="POST" action="{{ route('offers.accept', $o) }}" class="d-inline" onsubmit="return confirm('Chấp nhận file này? Người gửi sẽ nhận +{{ $req->reward_points }} điểm.')">@csrf
             <button class="btn btn-sm btn-success" title="Chấp nhận"><i class="bi bi-check-lg"></i></button></form>
@@ -53,6 +58,7 @@
     <tr><td colspan="5" class="text-body-secondary">Chưa có file nào được gửi.</td></tr>
     @endforelse
   </table></div></div>
+  @if ($openNow) @include('requests._offer-preview') @endif
 @else
   @if ($openNow)
     <div class="card mb-4"><div class="card-body p-4">

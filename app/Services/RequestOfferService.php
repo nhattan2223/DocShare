@@ -18,7 +18,7 @@ class RequestOfferService
         private NotificationService $notify,
     ) {}
 
-    /** Gửi file đáp ứng yêu cầu. File nằm trong bucket private, chỉ chủ yêu cầu và người gửi tải được. */
+    /** Gửi file đáp ứng yêu cầu vào bucket private. */
     public function submit(User $user, int $requestId, UploadedFile $file, ?string $note): RequestOffer
     {
         if ($user->role !== 'user') throw new RequestException('Chỉ người dùng mới gửi được file.');
@@ -97,6 +97,7 @@ class RequestOfferService
             if ($offer->status !== 'pending') throw new RequestException('File này đã được xử lý.');
 
             $offer->update(['status' => 'accepted', 'decided_at' => now()]);
+            DB::table('request_offer_previews')->where('offer_id', $offerId)->delete();
             $this->credit->apply($offer->user_id, $req->reward_points, 'request_reward', "request_offer:{$offer->id}",
                 'request_offer', $offer->id, "File được chấp nhận: {$req->title}");     // mỗi file được thưởng đúng một lần
             return [$offer->user_id, $req->title, $req->reward_points, $req->id];
@@ -119,6 +120,7 @@ class RequestOfferService
             if ($offer->status !== 'pending') throw new RequestException('File này đã được xử lý.');
 
             $offer->update(['status' => 'rejected', 'reject_reason' => $reason, 'decided_at' => now()]);
+            DB::table('request_offer_previews')->where('offer_id', $offerId)->delete();
             return [$offer->user_id, $req->title, $req->id];
         });
 
@@ -142,11 +144,11 @@ class RequestOfferService
         catch (\Throwable $e) { Log::warning('Orphan offer file', ['path' => $path, 'err' => $e->getMessage()]); }
     }
 
-    /** Link tải 60 giây: chủ yêu cầu hoặc chính người gửi */
+    /** Chỉ cấp link tải bản gốc cho chủ yêu cầu sau khi chấp nhận. */
     public function downloadUrl(User $user, RequestOffer $offer): string
     {
         $offer->loadMissing('request');
-        if ($user->id !== $offer->user_id && $user->id !== $offer->request->user_id) abort(404);
+        abort_unless($user->id === $offer->request->user_id && $offer->status === 'accepted', 404);
         if (!$offer->hasFile()) throw new RequestException('File đã được xóa.');
         return $this->storage->signedUrl(config('supabase.bucket_private'), $offer->file_path, 60, $offer->original_name);
     }

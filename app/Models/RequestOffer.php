@@ -14,4 +14,9 @@ class RequestOffer extends Model
     public function user()    { return $this->belongsTo(User::class); }
 
     public function hasFile(): bool { return $this->file_path !== ''; }   // '' = file đã được dọn sau 30 ngày
+
+    public function canPreview(): bool
+    {
+        return $this->status === 'pending' && $this->hasFile() && $this->request->isOpenNow();
+    }
 }

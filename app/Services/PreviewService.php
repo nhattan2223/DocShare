@@ -14,19 +14,28 @@ class PreviewService
 
     public function generate(Document $doc): void
     {
+        $this->render($doc->file_path, $doc->extension,
+            fn ($pages, $images) => $this->replacePreviews($doc->id, $pages, $images));
+    }
+
+    /** Các ảnh chỉ tồn tại trong thư mục tạm trong lúc callback chạy. */
+    public function render(string $path, string $extension, callable $consume): void
+    {
         $work = storage_path('app/tmp/preview-' . Str::uuid());
         File::ensureDirectoryExists($work);
 
         try {
             // 1. Tải file gốc từ bucket private
-            $src = "{$work}/source.{$doc->extension}";
-            $this->storage->download(config('supabase.bucket_private'), $doc->file_path, $src);
+            $src = "{$work}/source.{$extension}";
+            $this->storage->download(config('supabase.bucket_private'), $path, $src);
 
             // 2. DOCX/PPTX -> PDF bằng LibreOffice (mỗi job một profile riêng, HOME riêng)
             $pdf = $src;
-            if ($doc->extension !== 'pdf') {
+            if ($extension !== 'pdf') {
+                $profile = str_replace('\\', '/', $work) . '/lo-profile';
+                $profileUrl = 'file:///' . str_replace(' ', '%20', ltrim($profile, '/'));
                 $this->run(['soffice', '--headless', '--norestore',
-                    '-env:UserInstallation=file://' . $work . '/lo-profile',
+                    '-env:UserInstallation=' . $profileUrl,
                     '--convert-to', 'pdf', '--outdir', $work, $src], 120, ['HOME' => $work]);
                 $pdf = "{$work}/source.pdf";
                 if (!is_file($pdf)) throw new PreviewException('Không chuyển được sang PDF.');
@@ -57,7 +66,7 @@ class PreviewService
             if (!$webps) throw new PreviewException('Không tạo được ảnh xem trước.');
 
             // 6. Upload và ghi DB
-            $this->replacePreviews($doc->id, $pages, $webps);
+            $consume($pages, $webps);
         } finally {
             File::deleteDirectory($work);     // luôn dọn file tạm, kể cả khi lỗi
         }
