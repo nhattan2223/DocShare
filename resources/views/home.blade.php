@@ -11,7 +11,7 @@
 </div>
 
 @guest
-<div class="card border-0 mb-4" style="background:var(--ds-soft)"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 p-4">
+<div class="card mb-4"><div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 p-4">
   <div><div class="h5 fw-bold mb-1">Tham gia để chia sẻ và mở khóa tài liệu</div>
     <div class="text-body-secondary">Đăng ký tài khoản và nhận ngay +{{ config('points.signup') }} điểm thưởng.</div></div>
   <div class="d-flex gap-2"><a class="btn btn-primary rounded-pill px-4" href="{{ route('register') }}">Đăng ký</a>

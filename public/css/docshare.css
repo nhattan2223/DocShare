@@ -2,13 +2,15 @@
   --bs-font-sans-serif:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bs-primary:#0b5fb8; --bs-primary-rgb:11,95,184;
   --bs-link-color:#0b5fb8; --bs-link-hover-color:#094a91;
-  --ds-soft:#d6ebfb; --ds-bg:#f3f8fd;
-  --ds-hero:linear-gradient(120deg,#e6f4fe,#bfe2fa);
+  --ds-soft:#e5f3ff; --ds-bg:#f7fbff;
+  --ds-shelf:#c6def0; --ds-book-spine:#a3c9e7;
+  --ds-hero:linear-gradient(120deg,#d6edff,#f5fbff);
 }
 [data-bs-theme=dark]{
   --bs-primary:#3b8fe8; --bs-primary-rgb:59,143,232;
   --bs-link-color:#6bb4f7; --bs-link-hover-color:#9ccaf9;
   --ds-soft:#1d3a5c; --ds-bg:#0e1a2a;
+  --ds-shelf:#32516f; --ds-book-spine:#678bad;
   --ds-hero:linear-gradient(120deg,#16304d,#1d4670);
   --bs-body-bg:#12233a; --bs-card-bg:#15263b; --bs-border-color:#233a55;
 }
@@ -24,8 +26,70 @@ body{background:var(--ds-bg)}
 .bell:hover{background:var(--ds-soft)}
 .hero{background:var(--ds-hero);border-radius:1.5rem;padding:2.2rem 3rem}
 .card{border-radius:1rem}
-.doc-card .thumb{background:var(--ds-soft);border-radius:.75rem;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
-.doc-card .thumb img{max-width:88%;max-height:88%;background:#fff;border-radius:6px}
+.doc-card {
+  border-color: var(--ds-shelf);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.doc-card .thumb {
+  display: grid;
+  place-items: end center;
+  height: clamp(9rem, 16vw, 12rem);
+  padding-top: .85rem;
+  overflow: hidden;
+  background: var(--ds-soft);
+  border-bottom: 5px solid var(--ds-shelf);
+  border-radius: .65rem .65rem .25rem .25rem;
+}
+.book-cover {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .4rem;
+  color: #285f8e;
+  background: white;
+  border-radius: 2px 5px 2px 1px;
+  box-shadow: 2px 1px 5px rgba(30, 75, 110, .16);
+}
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--ds-book-spine);
+}
+.book-cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.book-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+.doc-card:focus-visible {
+  outline: 3px solid var(--bs-primary);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .doc-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ds-book-spine);
+    box-shadow: 0 6px 16px rgba(30, 75, 110, .12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-card { transition: none; }
+  .doc-card:hover { transform: none; }
+}
 .auth-bg{background:var(--ds-hero)}
 .brand-logo{height:38px;width:auto}
 .stat-num{font-size:2rem;font-weight:700;color:var(--bs-primary)}
