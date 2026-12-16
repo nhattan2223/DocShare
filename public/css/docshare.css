@@ -3,6 +3,7 @@
   --bs-primary:#0b5fb8; --bs-primary-rgb:11,95,184;
   --bs-link-color:#0b5fb8; --bs-link-hover-color:#094a91;
   --ds-soft:#e0f2fe; --ds-bg:#f8fafc;
+  --ds-wash:rgba(112, 188, 244, .20);
   --ds-shelf:#c6def0; --ds-book-spine:#a3c9e7;
   --ds-hero:linear-gradient(120deg,#d6edff,#f5fbff);
 }
@@ -10,11 +11,21 @@
   --bs-primary:#3b8fe8; --bs-primary-rgb:59,143,232;
   --bs-link-color:#6bb4f7; --bs-link-hover-color:#9ccaf9;
   --ds-soft:#1d3a5c; --ds-bg:#0e1a2a;
+  --ds-wash:rgba(71, 131, 190, .13);
   --ds-shelf:#32516f; --ds-book-spine:#678bad;
   --ds-hero:linear-gradient(120deg,#16304d,#1d4670);
   --bs-body-bg:#12233a; --bs-card-bg:#15263b; --bs-border-color:#233a55;
 }
-body{background:var(--ds-bg)}
+body {
+  min-height: 100vh;
+  background-color: var(--ds-bg);
+  background-image:
+    radial-gradient(ellipse min(52vw, 35rem) 23rem at 3% 9rem, var(--ds-wash), transparent),
+    radial-gradient(ellipse min(60vw, 42rem) 27rem at 102% 61%, var(--ds-wash), transparent),
+    radial-gradient(ellipse min(48vw, 32rem) 18rem at 18% 100%, var(--ds-wash), transparent),
+    var(--ds-page-base, none);
+  background-repeat: no-repeat;
+}
 .btn-primary{--bs-btn-bg:var(--bs-primary);--bs-btn-border-color:var(--bs-primary);--bs-btn-hover-bg:#094a91;--bs-btn-hover-border-color:#094a91;--bs-btn-active-bg:#083f7c;--bs-btn-active-border-color:#083f7c;--bs-btn-color:#fff;--bs-btn-hover-color:#fff;--bs-btn-active-color:#fff}
 .btn-outline-primary{--bs-btn-color:var(--bs-primary);--bs-btn-border-color:var(--bs-primary);--bs-btn-hover-bg:var(--bs-primary);--bs-btn-hover-border-color:var(--bs-primary);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--bs-primary);--bs-btn-active-color:#fff}
 .navbar{box-shadow:0 1px 0 var(--bs-border-color)}
@@ -109,7 +120,7 @@ body{background:var(--ds-bg)}
   .doc-card { transition: none; }
   .doc-card:has(a):hover { transform: none; }
 }
-.auth-bg{background:var(--ds-hero)}
+.auth-bg{--ds-page-base:var(--ds-hero)}
 .brand-logo{height:38px;width:auto}
 .stat-num{font-size:2rem;font-weight:700;color:var(--bs-primary)}
 #message-dialog{width:min(28rem,calc(100% - 2rem));background:var(--bs-body-bg);color:var(--bs-body-color);overflow-wrap:anywhere}
