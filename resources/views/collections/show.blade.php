@@ -26,22 +26,23 @@
     <button class="btn btn-link p-0 small">Tạo link mới (thu hồi link cũ)</button></form>
 </div></div>
 
-<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
-  <thead><tr><th>Tài liệu</th><th>Học phần</th><th>Thêm lúc</th><th></th></tr></thead>
+<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
   @forelse ($docs as $d)
-  <tr>
-    <td>
-      @if ($d->status === 'approved')<a href="{{ route('documents.show', $d) }}">{{ $d->title }}</a>@else{{ $d->title }}@endif
-      @if ($labels[$d->status])<span class="badge {{ $labels[$d->status][1] }} ms-1">{{ $labels[$d->status][0] }}</span>@endif
-    </td>
-    <td>{{ $d->course?->name }}</td>
-    <td>{{ \Carbon\Carbon::parse($d->pivot->created_at)->format('d/m/Y') }}</td>
-    <td class="text-end"><form method="POST" action="{{ route('collections.documents.remove', [$c, $d->id]) }}">@csrf @method('DELETE')
-      <button class="btn btn-sm btn-outline-danger" title="Bỏ khỏi bộ sưu tập"><i class="bi bi-x-lg"></i></button></form></td>
-  </tr>
+    <div class="col">
+      <x-doc-card :d="$d" :available="$d->status === 'approved'">
+        @if ($labels[$d->status])
+          <span class="badge {{ $labels[$d->status][1] }} mb-2">{{ $labels[$d->status][0] }}</span>
+        @endif
+        <div class="text-body-secondary mb-2">Thêm ngày {{ \Carbon\Carbon::parse($d->pivot->created_at)->format('d/m/Y') }}</div>
+        <form method="POST" action="{{ route('collections.documents.remove', [$c, $d->id]) }}">
+          @csrf @method('DELETE')
+          <button class="btn btn-sm btn-outline-danger">Bỏ khỏi bộ sưu tập</button>
+        </form>
+      </x-doc-card>
+    </div>
   @empty
-  <tr><td colspan="4" class="text-body-secondary">Chưa có tài liệu nào. Hãy mở một tài liệu và chọn "Thêm vào bộ sưu tập".</td></tr>
+    <p class="w-100 text-body-secondary">Chưa có tài liệu nào. Hãy mở một tài liệu và chọn "Thêm vào bộ sưu tập".</p>
   @endforelse
-</table></div></div>
+</div>
 <div class="mt-3">{{ $docs->links() }}</div>
 @endsection

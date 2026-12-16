@@ -15,7 +15,8 @@ class CollectionController extends Controller
 
     public function index(Request $r)
     {
-        $items = Collection::where('user_id', $r->user()->id)->withCount('documents')->latest('id')->get();
+        $items = Collection::where('user_id', $r->user()->id)->with('coverDocuments.firstPreview')
+            ->withCount('documents')->latest('id')->get();
         return view('collections.index', compact('items'));
     }
 
@@ -98,8 +99,8 @@ class CollectionController extends Controller
     public function show(Collection $collection)
     {
         $this->authorize('manage', $collection);
-        $docs = $collection->documents()->with(['course:id,name', 'university:id,name,short_name'])
-            ->orderByPivot('created_at', 'desc')->paginate(20);
+        $docs = $collection->documents()->with(['course:id,name', 'firstPreview'])
+            ->orderByPivot('created_at', 'desc')->orderByDesc('documents.id')->paginate(20);
         return view('collections.show', ['c' => $collection, 'docs' => $docs]);
     }
 

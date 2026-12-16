@@ -7,14 +7,9 @@
 </div>
 <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3">
   @forelse ($items as $c)
-  <div class="col"><div class="card h-100"><div class="card-body">
-    <div class="d-flex justify-content-between gap-2">
-      <a href="{{ route('collections.show', $c) }}" class="h5 fw-bold text-decoration-none">{{ $c->name }}</a>
-      <span class="badge {{ $c->visibility==='public' ? 'text-bg-success' : 'text-bg-secondary' }} align-self-start">{{ $c->visibility==='public' ? 'Công khai' : 'Riêng tư' }}</span>
-    </div>
-    @if ($c->description)<p class="text-body-secondary small mb-2">{{ $c->description }}</p>@endif
-    <div class="small text-body-secondary"><i class="bi bi-files me-1"></i>{{ $c->documents_count }} tài liệu</div>
-  </div></div></div>
+  <div class="col">
+    <x-collection-card :collection="$c" :url="route('collections.show', $c)" :count="$c->documents_count" />
+  </div>
   @empty
   <div class="col-12 text-body-secondary">Bạn chưa có bộ sưu tập nào.</div>
   @endforelse

@@ -12,7 +12,7 @@ class PublicCollectionController extends Controller
         $c = Collection::with('user:id,name')->where('share_token', $token)->where('visibility', 'public')->firstOrFail();
         $docs = $c->documents()->where('documents.status', 'approved')       // tài liệu bị gỡ/xóa không hiện ra ngoài
             ->with(['course:id,name', 'university:id,name,short_name', 'firstPreview'])
-            ->orderByPivot('created_at', 'desc')->paginate(12);
+            ->orderByPivot('created_at', 'desc')->orderByDesc('documents.id')->paginate(12);
         return view('collections.public', ['c' => $c, 'docs' => $docs]);
     }
 
@@ -21,6 +21,7 @@ class PublicCollectionController extends Controller
     {
         abort_unless($user->role === 'user', 404);
         $items = Collection::where('user_id', $user->id)->where('visibility', 'public')
+            ->with(['coverDocuments' => fn ($q) => $q->where('documents.status', 'approved')->with('firstPreview')])
             ->withCount(['documents as approved_count' => fn ($q) => $q->where('documents.status', 'approved')])
             ->latest('id')->get();
         return view('collections.user-list', ['owner' => $user, 'items' => $items]);

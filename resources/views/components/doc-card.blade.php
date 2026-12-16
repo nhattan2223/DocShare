@@ -1,20 +1,7 @@
 @props(['d', 'available' => true])
-@php
-  $icon = ['pdf'=>'bi-file-earmark-pdf','docx'=>'bi-file-earmark-word','pptx'=>'bi-file-earmark-slides'][$d->extension] ?? 'bi-file-earmark';
-  $thumb = $available && $d->firstPreview ? app(\App\Services\StorageService::class)->publicUrl(config('supabase.bucket_public'), $d->firstPreview->image_path) : null;
-@endphp
 <article class="card doc-card h-100">
 <div class="card-body position-relative">
-  <div class="thumb" aria-hidden="true">
-    <div class="book-cover">
-      @if ($thumb)
-        <img src="{{ $thumb }}" alt="" loading="lazy">
-      @else
-        <i class="bi {{ $icon }} fs-3"></i>
-        <span class="small fw-semibold">{{ strtoupper($d->extension) }}</span>
-      @endif
-    </div>
-  </div>
+  <x-book-cover :document="$d" :available="$available" />
   <h3 class="book-title h6 fw-bold mt-3 mb-2" title="{{ $d->title }}">
     @if ($available)
       <a href="{{ route('documents.show', $d) }}" class="stretched-link text-reset text-decoration-none">{{ $d->title }}</a>
