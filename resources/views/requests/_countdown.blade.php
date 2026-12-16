@@ -9,7 +9,7 @@ function tick(){
     const ms = new Date(el.dataset.countdown) - Date.now();
     if (ms <= 0) {
       el.textContent = 'Đã hết hạn'; el.classList.add('text-danger');
-      if (el.dataset.reload && !el.dataset.done) { el.dataset.done = 1; setTimeout(() => location.reload(), 1500); }
+      if (el.dataset.reload && !el.dataset.done) { el.dataset.done = 1; setTimeout(reloadAfterMessages, 1500); }
     } else { el.textContent = 'Còn ' + fmtLeft(ms); }
   });
 }

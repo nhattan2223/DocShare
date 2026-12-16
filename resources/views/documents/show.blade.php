@@ -11,9 +11,9 @@
       @endforeach
       <p class="text-body-secondary small">Chỉ hiển thị {{ $previewUrls->count() }} trang đầu. Mở khóa để tải toàn bộ tài liệu.</p>
     @elseif ($doc->preview_status === 'pending')
-      <div class="alert alert-info"><i class="bi bi-hourglass-split me-1"></i>Đang tạo bản xem trước, trang sẽ tự tải lại.</div>
+      <div data-page-message><i class="bi bi-hourglass-split me-1"></i>Đang tạo bản xem trước, trang sẽ tự tải lại.</div>
     @else
-      <div class="alert alert-secondary">Không có bản xem trước cho tài liệu này.</div>
+      <div data-page-message>Không có bản xem trước cho tài liệu này.</div>
       @can('regeneratePreview', $doc)
         <form method="POST" action="{{ route('documents.regenerate', $doc) }}">@csrf<button class="btn btn-outline-primary rounded-pill">Tạo lại bản xem trước</button></form>
       @endcan
@@ -40,7 +40,7 @@
       </div>
 
       @if ($doc->status !== 'approved')
-        <div class="alert alert-warning mb-0">Tài liệu chưa được hiển thị công khai (trạng thái: {{ $doc->status }}).</div>
+        <div data-page-message>Tài liệu chưa được hiển thị công khai (trạng thái: {{ $doc->status }}).</div>
       @endif
       @if ($doc->status === 'approved' || $isAuthor)
         @guest
@@ -50,11 +50,9 @@
             <a class="btn btn-primary rounded-pill w-100" href="{{ route('documents.download', $doc) }}"><i class="bi bi-download me-1"></i>Tải xuống</a>
           @elseif ($u->balance < $cost)
             <button class="btn btn-secondary rounded-pill w-100" disabled>Bạn cần thêm {{ $cost - $u->balance }} điểm để mở khóa</button>
-          @elseif (Route::has('documents.unlock'))
+          @else
             <form method="POST" action="{{ route('documents.unlock', $doc) }}">@csrf
               <button class="btn btn-primary rounded-pill w-100">Mở khóa (-{{ $cost }} điểm)</button></form>
-          @else
-            <button class="btn btn-primary rounded-pill w-100" disabled>Mở khóa (-{{ $cost }} điểm)</button>
           @endif
         @endguest
       @endif
@@ -69,7 +67,7 @@
 @push('scripts')
 <script>
 const k = 'pv{{ $doc->id }}', n = +(sessionStorage.getItem(k) || 0);
-if (n < 10) { sessionStorage.setItem(k, n + 1); setTimeout(() => location.reload(), 6000); }
+if (n < 10) { sessionStorage.setItem(k, n + 1); setTimeout(reloadAfterMessages, 6000); }
 </script>
 @endpush
 @endif

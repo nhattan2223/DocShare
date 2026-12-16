@@ -34,7 +34,7 @@
           <button class="btn btn-sm btn-outline-secondary" title="Tạo lại bản xem trước"><i class="bi bi-arrow-repeat"></i></button></form>
       @endif
       @can('delete', $d)
-        <form method="POST" action="{{ route('documents.destroy',$d) }}" class="d-inline" onsubmit="return confirm('Xóa tài liệu này? Không thể hoàn tác.')">@csrf @method('DELETE')
+        <form method="POST" action="{{ route('documents.destroy',$d) }}" class="d-inline" data-confirm="Xóa tài liệu này? Không thể hoàn tác.">@csrf @method('DELETE')
           <button class="btn btn-sm btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button></form>
       @endcan
     </td>

@@ -7,7 +7,7 @@
     @if ($c->description)<div class="text-body-secondary">{{ $c->description }}</div>@endif</div>
   <div class="d-flex gap-2">
     <a class="btn btn-outline-primary rounded-pill" href="{{ route('collections.edit', $c) }}"><i class="bi bi-pencil me-1"></i>Sửa</a>
-    <form method="POST" action="{{ route('collections.destroy', $c) }}" onsubmit="return confirm('Xóa bộ sưu tập này? Các tài liệu bên trong không bị ảnh hưởng.')">@csrf @method('DELETE')
+    <form method="POST" action="{{ route('collections.destroy', $c) }}" data-confirm="Xóa bộ sưu tập này? Các tài liệu bên trong không bị ảnh hưởng.">@csrf @method('DELETE')
       <button class="btn btn-outline-danger rounded-pill"><i class="bi bi-trash me-1"></i>Xóa</button></form>
   </div>
 </div>
@@ -17,12 +17,12 @@
     <label class="form-label small mb-1">Link chia sẻ (công khai)</label>
     <div class="input-group mb-2">
       <input id="shareLink" class="form-control" value="{{ $link }}" readonly>
-      <button class="btn btn-outline-primary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('shareLink').value);this.textContent='Đã sao chép'">Sao chép</button>
+      <button class="btn btn-outline-primary" type="button" data-copy-link="shareLink">Sao chép</button>
     </div>
   @else
     <div class="text-body-secondary mb-2">Bộ sưu tập đang ở chế độ riêng tư, link chia sẻ chưa dùng được. Đổi sang "Công khai" để chia sẻ.</div>
   @endif
-  <form method="POST" action="{{ route('collections.regenerate', $c) }}" onsubmit="return confirm('Link cũ sẽ không dùng được nữa. Tiếp tục?')">@csrf
+  <form method="POST" action="{{ route('collections.regenerate', $c) }}" data-confirm="Link cũ sẽ không dùng được nữa. Tiếp tục?">@csrf
     <button class="btn btn-link p-0 small">Tạo link mới (thu hồi link cũ)</button></form>
 </div></div>
 

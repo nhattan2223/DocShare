@@ -25,9 +25,9 @@
     <td><span class="badge {{ $it->status==='active' ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $it->status==='active' ? 'Hoạt động' : 'Ngừng hoạt động' }}</span></td>
     <td class="text-end text-nowrap">
       <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.courses.edit',$it) }}" title="Sửa"><i class="bi bi-pencil"></i></a>
-      <form method="POST" action="{{ route('admin.courses.status',$it) }}" class="d-inline" onsubmit="return confirm('Đổi trạng thái học phần này?')">@csrf @method('PATCH')
+      <form method="POST" action="{{ route('admin.courses.status',$it) }}" class="d-inline" data-confirm="Đổi trạng thái học phần này?">@csrf @method('PATCH')
         <button class="btn btn-sm btn-outline-secondary" title="Bật/tắt hoạt động"><i class="bi bi-toggle-{{ $it->status==='active' ? 'on' : 'off' }}"></i></button></form>
-      <form method="POST" action="{{ route('admin.courses.destroy',$it) }}" class="d-inline" onsubmit="return confirm('Xóa học phần này?')">@csrf @method('DELETE')
+      <form method="POST" action="{{ route('admin.courses.destroy',$it) }}" class="d-inline" data-confirm="Xóa học phần này?">@csrf @method('DELETE')
         <button class="btn btn-sm btn-outline-danger" title="Xóa"><i class="bi bi-trash"></i></button></form>
     </td>
   </tr>

@@ -25,7 +25,7 @@
     <td><span class="badge {{ $u->status==='active' ? 'text-bg-success' : 'text-bg-danger' }}">{{ $u->status==='active' ? 'Hoạt động' : 'Bị khóa' }}</span></td>
     <td class="text-end">
       @if ($u->id !== auth()->id())
-        <form method="POST" action="{{ route('admin.users.status', $u) }}" class="d-inline" onsubmit="return confirm('{{ $u->status==='active' ? 'Khóa' : 'Mở khóa' }} tài khoản này?')">@csrf @method('PATCH')
+        <form method="POST" action="{{ route('admin.users.status', $u) }}" class="d-inline" data-confirm="{{ $u->status==='active' ? 'Khóa' : 'Mở khóa' }} tài khoản này?">@csrf @method('PATCH')
           <button class="btn btn-sm {{ $u->status==='active' ? 'btn-outline-danger' : 'btn-outline-success' }}">{{ $u->status==='active' ? 'Khóa' : 'Mở khóa' }}</button></form>
       @endif
     </td>

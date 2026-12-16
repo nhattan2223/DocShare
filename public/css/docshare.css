@@ -29,4 +29,6 @@ body{background:var(--ds-bg)}
 .auth-bg{background:var(--ds-hero)}
 .brand-logo{height:38px;width:auto}
 .stat-num{font-size:2rem;font-weight:700;color:var(--bs-primary)}
+#message-dialog{width:min(28rem,calc(100% - 2rem));background:var(--bs-body-bg);color:var(--bs-body-color);overflow-wrap:anywhere}
+#message-dialog::backdrop{background:rgba(0,0,0,.5)}
 @media(max-width:768px){.hero{padding:1.5rem}}

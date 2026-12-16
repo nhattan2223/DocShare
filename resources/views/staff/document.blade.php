@@ -12,7 +12,7 @@
     @forelse ($previewUrls as $i => $url)
       <div class="card mb-3"><div class="card-body text-center p-2"><img src="{{ $url }}" class="img-fluid rounded" alt="Trang {{ $i + 1 }}" loading="lazy"></div></div>
     @empty
-      <div class="alert alert-secondary">Chưa có ảnh xem trước (trạng thái: {{ $doc->preview_status }}). Bạn có thể tải file gốc để kiểm tra.</div>
+      <div data-page-message>Chưa có ảnh xem trước (trạng thái: {{ $doc->preview_status }}). Bạn có thể tải file gốc để kiểm tra.</div>
     @endforelse
   </div>
 
@@ -45,7 +45,7 @@
       <div class="card mb-3"><div class="card-body p-4">
         <h2 class="h6 fw-bold">Duyệt tài liệu</h2>
         @if ($blocked)
-          <div class="alert alert-warning">Trường đang ngừng hoạt động, chưa thể duyệt. Bạn vẫn có thể từ chối tài liệu.</div>
+          <div data-page-message>Trường đang ngừng hoạt động, chưa thể duyệt. Bạn vẫn có thể từ chối tài liệu.</div>
         @else
         <form method="POST" action="{{ route($prefix.'.documents.approve', $doc) }}">@csrf
           @unless ($doc->university_id)
@@ -79,7 +79,7 @@
       @if ($doc->status === 'approved')
         <div class="card mb-3"><div class="card-body p-4">
           <h2 class="h6 fw-bold">Gỡ tài liệu vi phạm</h2>
-          <form method="POST" action="{{ route('admin.documents.remove', $doc) }}" onsubmit="return confirm('Gỡ tài liệu này? Tác giả bị thu hồi tối đa 2 điểm đăng bài.')">@csrf
+          <form method="POST" action="{{ route('admin.documents.remove', $doc) }}" data-confirm="Gỡ tài liệu này? Tác giả bị thu hồi tối đa 2 điểm đăng bài.">@csrf
             <textarea name="reason" rows="2" maxlength="500" class="form-control mb-2" placeholder="Lý do gỡ (bắt buộc)" required></textarea>
             <button class="btn btn-danger rounded-pill px-4">Gỡ tài liệu</button>
           </form>
@@ -90,7 +90,7 @@
         @if ($hasUnlocks)
           <p class="small text-body-secondary mb-0">Đã có người mở khóa tài liệu này nên không thể xóa hẳn, chỉ có thể gỡ.</p>
         @else
-          <form method="POST" action="{{ route('admin.documents.destroy', $doc) }}" onsubmit="return confirm('Xóa hẳn tài liệu và file? Không thể hoàn tác.')">@csrf @method('DELETE')
+          <form method="POST" action="{{ route('admin.documents.destroy', $doc) }}" data-confirm="Xóa hẳn tài liệu và file? Không thể hoàn tác.">@csrf @method('DELETE')
             <button class="btn btn-outline-danger rounded-pill px-4"><i class="bi bi-trash me-1"></i>Xóa hẳn</button></form>
         @endif
       </div></div>
@@ -106,7 +106,7 @@
       <div><strong>{{ $rv->user->name }}</strong>
         <span class="badge {{ $rv->is_helpful ? 'text-bg-success' : 'text-bg-danger' }} ms-2">{{ $rv->is_helpful ? 'Hữu ích' : 'Không hữu ích' }}</span>
         <div class="mt-1" style="white-space:pre-line">{{ $rv->review_text }}</div></div>
-      <form method="POST" action="{{ route('admin.ratings.destroy', $rv) }}" onsubmit="return confirm('Xóa nhận xét này?')">@csrf @method('DELETE')
+      <form method="POST" action="{{ route('admin.ratings.destroy', $rv) }}" data-confirm="Xóa nhận xét này?">@csrf @method('DELETE')
         <button class="btn btn-sm btn-outline-danger" title="Xóa nhận xét"><i class="bi bi-trash"></i></button></form>
     </div></div>
   @empty

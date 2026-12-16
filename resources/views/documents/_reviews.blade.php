@@ -12,7 +12,7 @@
         </div>
       </form>
       @if ($myRating)
-        <form method="POST" action="{{ route('documents.rating.destroy', $doc) }}" class="mt-3" onsubmit="return confirm('Xóa đánh giá của bạn?')">@csrf @method('DELETE')
+        <form method="POST" action="{{ route('documents.rating.destroy', $doc) }}" class="mt-3" data-confirm="Xóa đánh giá của bạn?">@csrf @method('DELETE')
           <button class="btn btn-link text-danger p-0">Xóa đánh giá của tôi</button></form>
       @endif
     </div></div>

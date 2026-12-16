@@ -7,10 +7,10 @@
   @csrf @if($item) @method('PUT') @endif
   <div class="mb-3"><label class="form-label">Tên trường</label>
     <input name="name" value="{{ old('name',$item?->name) }}" maxlength="191" class="form-control @error('name') is-invalid @enderror" required>
-    @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+    </div>
   <div class="mb-3"><label class="form-label">Tên viết tắt (không bắt buộc)</label>
     <input name="short_name" value="{{ old('short_name',$item?->short_name) }}" maxlength="30" class="form-control @error('short_name') is-invalid @enderror">
-    @error('short_name')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+    </div>
   <button class="btn btn-primary rounded-pill px-4">Lưu</button>
   <a class="btn btn-link" href="{{ route('admin.universities.index') }}">Hủy</a>
 </form></div></div>

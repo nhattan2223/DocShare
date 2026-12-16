@@ -135,7 +135,8 @@
       course.reset(items, manualCourse ? course.value.value : (items.find(item => item.name === savedName)?.name || ''), manualCourse);
     } catch {
       if (current.signal.aborted) return;
-      status.textContent = 'Chưa tải được danh sách học phần. Hãy chọn lại trường để thử lại.';
+      status.textContent = '';
+      showMessage('Chưa tải được danh sách học phần. Hãy chọn lại trường để thử lại.');
       course.reset([], manualCourse ? course.value.value : '', manualCourse);
     }
   }

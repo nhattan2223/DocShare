@@ -15,7 +15,7 @@
   @if ($req->description)<p class="mt-3 mb-2" style="white-space:pre-line">{{ $req->description }}</p>@endif
   <div class="small text-body-secondary mt-2"><i class="bi bi-person me-1"></i>{{ $req->user->name }} · hết hạn {{ $req->expires_at->format('d/m/Y H:i') }}@if ($openNow) · <strong data-countdown="{{ $req->expires_at->toIso8601String() }}" data-reload="1"></strong>@endif</div>
   @if ($isOwner && $openNow)
-    <form method="POST" action="{{ route('requests.cancel', $req) }}" class="mt-3" onsubmit="return confirm('Hủy yêu cầu? Các file đang chờ sẽ bị từ chối.')">@csrf
+    <form method="POST" action="{{ route('requests.cancel', $req) }}" class="mt-3" data-confirm="Hủy yêu cầu? Các file đang chờ sẽ bị từ chối.">@csrf
       <button class="btn btn-outline-danger rounded-pill btn-sm">Hủy yêu cầu</button></form>
   @endif
 </div></div>
@@ -42,7 +42,7 @@
             data-preview="{{ route('offers.preview', $o) }}" data-filename="{{ $o->original_name }}">Xem trước</button>
         @endif
         @if ($o->status === 'pending' && $openNow)
-          <form method="POST" action="{{ route('offers.accept', $o) }}" class="d-inline" onsubmit="return confirm('Chấp nhận file này? Người gửi sẽ nhận +{{ $req->reward_points }} điểm.')">@csrf
+          <form method="POST" action="{{ route('offers.accept', $o) }}" class="d-inline" data-confirm="Chấp nhận file này? Người gửi sẽ nhận +{{ $req->reward_points }} điểm.">@csrf
             <button class="btn btn-sm btn-success" title="Chấp nhận"><i class="bi bi-check-lg"></i></button></form>
           <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="collapse" data-bs-target="#rj{{ $o->id }}" title="Từ chối"><i class="bi bi-x-lg"></i></button>
         @endif
@@ -88,7 +88,7 @@
         @if ($o->status==='rejected' && $o->reject_reason)<div class="small text-body-secondary">{{ $o->reject_reason }}</div>@endif</td>
       <td class="text-end">
         @if ($o->status === 'pending')
-          <form method="POST" action="{{ route('offers.destroy', $o) }}" class="d-inline" onsubmit="return confirm('Xóa file này?')">@csrf @method('DELETE')
+          <form method="POST" action="{{ route('offers.destroy', $o) }}" class="d-inline" data-confirm="Xóa file này?">@csrf @method('DELETE')
             <button class="btn btn-sm btn-outline-danger" title="Xóa file"><i class="bi bi-trash"></i></button></form>
         @endif
       </td>

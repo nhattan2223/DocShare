@@ -87,8 +87,12 @@ class OfferPreviewTest extends TestCase
         });
         (new GenerateOfferPreview($this->offer->id))->handle($renderer);
         $this->assertDatabaseCount('request_offer_previews', 0);
-        $this->get(route('offers.download', $this->offer))->assertNotFound();
+        $download = route('offers.download', $this->offer);
+        $this->get(route('requests.show', $this->requestDoc))->assertOk()
+            ->assertSee('Bị từ chối')->assertDontSee($download);
+        $this->get($download)->assertNotFound();
         $this->get(route('offers.preview', $this->offer))->assertNotFound();
+        $this->actingAs($this->sender)->get($download)->assertNotFound();
     }
 
     public function test_expiry_blocks_preview_before_scheduled_cleanup(): void

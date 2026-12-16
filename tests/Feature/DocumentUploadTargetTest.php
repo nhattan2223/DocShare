@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Course, Subject, University, User};
+use App\Models\{Course, Document, Subject, University, User};
 use App\Services\StorageService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -10,6 +10,38 @@ use Tests\TestCase;
 
 class DocumentUploadTargetTest extends TestCase
 {
+    public function test_admin_can_approve_a_new_course_document_for_a_school_without_a_manager(): void
+    {
+        config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:',
+            'database.connections.sqlite.url' => null]);
+        (require database_path('migrations/2026_01_01_000001_create_docshare_tables.php'))->up();
+        Queue::fake();
+        $this->mock(StorageService::class)->shouldReceive('put')->once();
+        $school = University::create(['name' => 'School A']);
+        $other = University::create(['name' => 'School B']);
+        $subject = Subject::create(['name' => 'Mathematics']);
+        $users = [];
+        foreach (['user', 'manager', 'admin'] as $role) {
+            $users[$role] = User::create(['name' => $role, 'email' => "$role@example.test", 'role' => $role,
+                'status' => 'active', 'email_verified_at' => now(), 'university_id' => $role === 'manager' ? $other->id : null]);
+        }
+
+        $this->actingAs($users['user'])->post(route('documents.store'), [
+            'university_name' => $school->name, 'course_name' => 'Algebra', 'title' => 'Lecture notes',
+            'file' => UploadedFile::fake()->createWithContent('notes.pdf', "%PDF-1.4\nLecture notes"),
+        ])->assertSessionHasNoErrors()->assertRedirect(route('documents.mine'));
+        $document = Document::where('university_id', $school->id)->sole();
+        $this->assertSame('pending', $document->status);
+        $this->assertNull($document->course_id);
+        $approval = ['course_name' => 'Algebra', 'subject_id' => $subject->id];
+        $this->actingAs($users['manager'])->post(route('manager.documents.approve', $document), $approval)->assertNotFound();
+        $this->actingAs($users['admin'])->post(route('admin.documents.approve', $document), $approval)
+            ->assertSessionHasNoErrors()->assertRedirect(route('admin.documents.pending'));
+        $course = Course::where('university_id', $school->id)->where('name', 'Algebra')->sole();
+        $this->assertDatabaseHas('documents', ['id' => $document->id, 'course_id' => $course->id,
+            'status' => 'approved', 'reviewed_by' => $users['admin']->id]);
+    }
+
     public function test_typed_names_are_resolved_within_the_selected_school(): void
     {
         config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:',
