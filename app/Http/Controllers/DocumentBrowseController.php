@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\CleansInput;
-use App\Models\{Course, Document, DocumentRating, Subject, Unlock, University};
+use App\Models\{Course, Document, DocumentRating, Unlock, University};
 use App\Services\{DocumentViewService, StorageService};
 use Illuminate\Http\Request;
 
@@ -20,7 +20,6 @@ class DocumentBrowseController extends Controller
             ->with(['author:id,name', 'course:id,name,code', 'university:id,name,short_name', 'firstPreview'])
             ->when($r->integer('university_id'), fn ($q, $v) => $q->where('university_id', $v))
             ->when($r->integer('course_id'), fn ($q, $v) => $q->where('course_id', $v))
-            ->when($r->integer('subject_id'), fn ($q, $v) => $q->whereHas('course', fn ($c) => $c->where('subject_id', $v)))
             ->when($r->q, function ($q, $v) use ($scope) {
                 $like = $this->like($v);
                 $q->where(function ($w) use ($scope, $like) {
@@ -31,13 +30,12 @@ class DocumentBrowseController extends Controller
             ->when($r->sort === 'newest',
                 fn ($q) => $q->orderByDesc('approved_at')->orderByDesc('id'),
                 fn ($q) => $q->orderByDesc('quality_score')->orderByDesc('id'))
-            ->paginate(12)->withQueryString();
+            ->paginate(12)->appends($r->only(['q', 'scope', 'university_id', 'course_id', 'sort']));
 
         return view('documents.index', [
             'docs' => $docs, 'scope' => $scope,
-            // L5: ô lọc hiện cả trường/môn/học phần ngừng hoạt động (tài liệu của chúng vẫn xem được)
+            // Bộ lọc gồm cả trường ngừng hoạt động vì tài liệu của trường vẫn xem được.
             'universities' => University::orderBy('name')->get(['id', 'name', 'short_name', 'status']),
-            'subjects' => Subject::orderBy('name')->get(['id', 'name']),
         ]);
     }
 
