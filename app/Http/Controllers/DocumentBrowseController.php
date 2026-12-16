@@ -14,26 +14,25 @@ class DocumentBrowseController extends Controller
     public function index(Request $r)
     {
         $this->clean($r, ['q']);
-        $scope = in_array($r->scope, ['title', 'course'], true) ? $r->scope : 'all';
 
         $docs = Document::approved()
             ->with(['author:id,name', 'course:id,name,code', 'university:id,name,short_name', 'firstPreview'])
             ->when($r->integer('university_id'), fn ($q, $v) => $q->where('university_id', $v))
             ->when($r->integer('course_id'), fn ($q, $v) => $q->where('course_id', $v))
-            ->when($r->q, function ($q, $v) use ($scope) {
+            ->when($r->q, function ($q, $v) {
                 $like = $this->like($v);
-                $q->where(function ($w) use ($scope, $like) {
-                    if ($scope !== 'course') $w->orWhere('title', 'like', $like);
-                    if ($scope !== 'title')  $w->orWhereHas('course', fn ($c) => $c->where('name', 'like', $like)->orWhere('code', 'like', $like));
+                $q->where(function ($w) use ($like) {
+                    $w->where('title', 'like', $like)
+                        ->orWhereHas('course', fn ($c) => $c->where('name', 'like', $like)->orWhere('code', 'like', $like));
                 });
             })
             ->when($r->sort === 'newest',
                 fn ($q) => $q->orderByDesc('approved_at')->orderByDesc('id'),
                 fn ($q) => $q->orderByDesc('quality_score')->orderByDesc('id'))
-            ->paginate(12)->appends($r->only(['q', 'scope', 'university_id', 'course_id', 'sort']));
+            ->paginate(12)->appends($r->only(['q', 'university_id', 'course_id', 'sort']));
 
         return view('documents.index', [
-            'docs' => $docs, 'scope' => $scope,
+            'docs' => $docs,
             // Bộ lọc gồm cả trường ngừng hoạt động vì tài liệu của trường vẫn xem được.
             'universities' => University::orderBy('name')->get(['id', 'name', 'short_name', 'status']),
         ]);

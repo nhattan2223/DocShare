@@ -3,12 +3,6 @@
 @section('content')
 <h1 class="h3 mb-3">Thư viện tài liệu</h1>
 <form method="GET" class="card mb-4"><div class="card-body">
-  <div class="d-flex gap-2 mb-3 flex-wrap">
-    @foreach (['all'=>'Tất cả','title'=>'Tài liệu','course'=>'Học phần'] as $v => $l)
-      <input type="radio" class="btn-check" name="scope" id="s-{{ $v }}" value="{{ $v }}" @checked($scope===$v)>
-      <label class="btn btn-outline-primary rounded-pill btn-sm" for="s-{{ $v }}">{{ $l }}</label>
-    @endforeach
-  </div>
   <div class="row g-2">
     <div class="col-lg-6"><input name="q" value="{{ request('q') }}" class="form-control" placeholder="Từ khóa" maxlength="100"></div>
     <div class="col-lg-3"><select name="university_id" id="university_id" class="form-select"><option value="">Mọi trường</option>
