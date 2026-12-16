@@ -2,25 +2,20 @@
 @section('title', 'Tài liệu đã mở khóa')
 @section('content')
 <h1 class="h3 mb-3">Tài liệu đã mở khóa</h1>
-<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
-  <thead><tr><th>Tài liệu</th><th>Ngày mở khóa</th><th>Điểm đã dùng</th></tr></thead>
-  <tbody>
-    @forelse ($unlocks as $unlock)
-      <tr>
-        <td>
-          @if ($unlock->document->status === 'approved')
-            <a href="{{ route('documents.show', $unlock->document) }}">{{ $unlock->document->title }}</a>
-          @else
-            {{ $unlock->document->title }} <span class="badge text-bg-secondary">Không còn khả dụng</span>
-          @endif
-        </td>
-        <td>{{ $unlock->created_at->format('d/m/Y H:i') }}</td>
-        <td>{{ number_format($unlock->points_spent) }}</td>
-      </tr>
-    @empty
-      <tr><td colspan="3" class="text-body-secondary">Bạn chưa mở khóa tài liệu nào.</td></tr>
-    @endforelse
-  </tbody>
-</table></div></div>
+<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+  @forelse ($unlocks as $unlock)
+    <div class="col">
+      <x-doc-card :d="$unlock->document" :available="$unlock->document->status === 'approved'">
+        @if ($unlock->document->status !== 'approved')
+          <span class="badge text-bg-secondary mb-2">Không còn khả dụng</span>
+        @endif
+        <div>Ngày mở khóa · {{ $unlock->created_at->format('d/m/Y H:i') }}</div>
+        <div>Điểm đã dùng · {{ number_format($unlock->points_spent) }}</div>
+      </x-doc-card>
+    </div>
+  @empty
+    <p class="w-100 text-body-secondary">Bạn chưa mở khóa tài liệu nào.</p>
+  @endforelse
+</div>
 <div class="mt-3">{{ $unlocks->links() }}</div>
 @endsection

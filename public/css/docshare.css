@@ -2,7 +2,7 @@
   --bs-font-sans-serif:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   --bs-primary:#0b5fb8; --bs-primary-rgb:11,95,184;
   --bs-link-color:#0b5fb8; --bs-link-hover-color:#094a91;
-  --ds-soft:#e5f3ff; --ds-bg:#f7fbff;
+  --ds-soft:#e0f2fe; --ds-bg:#f8fafc;
   --ds-shelf:#c6def0; --ds-book-spine:#a3c9e7;
   --ds-hero:linear-gradient(120deg,#d6edff,#f5fbff);
 }
@@ -26,6 +26,24 @@ body{background:var(--ds-bg)}
 .bell:hover{background:var(--ds-soft)}
 .hero{background:var(--ds-hero);border-radius:1.5rem;padding:2.2rem 3rem}
 .card{border-radius:1rem}
+.library-hero {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border: 1px solid var(--ds-shelf);
+  background: radial-gradient(ellipse at top right, var(--ds-soft), transparent 65%), var(--ds-hero);
+}
+.library-hero h1 { letter-spacing: -.035em; }
+.library-search {
+  max-width: 44rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px -10px rgba(14, 165, 233, .25);
+}
+.library-search:focus-within { outline: 2px solid var(--bs-primary); }
+.book-details {
+  background: transparent;
+  border-color: var(--ds-shelf);
+  padding: .85rem 1rem;
+  overflow-wrap: anywhere;
+}
 .doc-card {
   border-color: var(--ds-shelf);
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -75,20 +93,21 @@ body{background:var(--ds-bg)}
   line-height: 1.45;
   min-height: 2.9em;
 }
-.doc-card:focus-visible {
+.doc-card .stretched-link:focus-visible::after {
   outline: 3px solid var(--bs-primary);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .doc-card:hover {
+  .doc-card:has(a):hover {
     transform: translateY(-3px);
     border-color: var(--ds-book-spine);
-    box-shadow: 0 6px 16px rgba(30, 75, 110, .12);
+    box-shadow: 0 14px 30px -12px rgba(14, 165, 233, .28);
   }
+  .doc-card:hover .book-title a { color: var(--bs-link-color) !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .doc-card { transition: none; }
-  .doc-card:hover { transform: none; }
+  .doc-card:has(a):hover { transform: none; }
 }
 .auth-bg{background:var(--ds-hero)}
 .brand-logo{height:38px;width:auto}

@@ -1,12 +1,12 @@
 @extends('layouts.app')
 @section('title', 'Trang chủ')
 @section('content')
-<div class="hero mb-4">
-  <h1 class="fw-bold mb-3">Bạn muốn học gì hôm nay?</h1>
-  <form action="{{ route('documents.index') }}" method="GET" class="bg-body rounded-pill border d-flex align-items-center px-3 py-1" style="max-width:930px">
+<div class="hero library-hero text-center mb-4">
+  <h1 class="fw-bold mb-3">Bạn muốn học gì <span class="text-primary">hôm nay?</span></h1>
+  <form action="{{ route('documents.index') }}" method="GET" class="library-search bg-body border d-flex align-items-center mx-auto p-2">
     <i class="bi bi-search text-body-secondary mx-2"></i>
-    <input name="q" class="form-control border-0 shadow-none bg-transparent" placeholder="Tìm tài liệu hoặc học phần" maxlength="100">
-    <button class="btn btn-primary rounded-pill px-4">Tìm kiếm</button>
+    <input name="q" aria-label="Tìm tài liệu hoặc học phần" class="form-control border-0 shadow-none bg-transparent" placeholder="Tìm tài liệu hoặc học phần" maxlength="100">
+    <button class="btn btn-primary rounded-3 text-nowrap px-3">Tìm kiếm</button>
   </form>
 </div>
 
@@ -24,13 +24,13 @@
   <a href="{{ route('documents.index') }}">Xem tất cả</a>
 </div>
 <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
-  @forelse ($recommended as $d)<div class="col">@include('partials.doc-card')</div>
+  @forelse ($recommended as $d)<div class="col"><x-doc-card :d="$d" /></div>
   @empty<div class="col-12 text-body-secondary">Chưa có tài liệu nào.</div>@endforelse
 </div>
 
 <h2 class="h3 fw-bold mt-5 mb-3">Tài liệu mới</h2>
 <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
-  @forelse ($latest as $d)<div class="col">@include('partials.doc-card')</div>
+  @forelse ($latest as $d)<div class="col"><x-doc-card :d="$d" /></div>
   @empty<div class="col-12 text-body-secondary">Chưa có tài liệu nào.</div>@endforelse
 </div>
 @endsection

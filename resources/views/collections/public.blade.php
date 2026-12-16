@@ -7,7 +7,7 @@
   <div class="small">Bộ sưu tập của <a href="{{ route('users.collections', $c->user_id) }}">{{ $c->user->name }}</a></div>
 </div>
 <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
-  @forelse ($docs as $d)<div class="col">@include('partials.doc-card')</div>
+  @forelse ($docs as $d)<div class="col"><x-doc-card :d="$d" /></div>
   @empty<div class="col-12 text-body-secondary">Bộ sưu tập chưa có tài liệu nào.</div>@endforelse
 </div>
 <div class="mt-4">{{ $docs->links() }}</div>

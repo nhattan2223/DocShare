@@ -25,7 +25,7 @@
 </div></form>
 
 <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
-  @forelse ($docs as $d)<div class="col">@include('partials.doc-card')</div>
+  @forelse ($docs as $d)<div class="col"><x-doc-card :d="$d" /></div>
   @empty<div class="col-12 text-body-secondary">Không tìm thấy tài liệu phù hợp.</div>@endforelse
 </div>
 <div class="mt-4">{{ $docs->links() }}</div>

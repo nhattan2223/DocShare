@@ -51,7 +51,7 @@ class DocumentController extends Controller
     /** Tài liệu đã tải lên: mọi trạng thái của chính mình */
     public function mine(Request $r)
     {
-        $items = Document::with(['university:id,name,short_name', 'course:id,name'])
+        $items = Document::with(['university:id,name,short_name', 'course:id,name', 'firstPreview'])
             ->where('user_id', $r->user()->id)->latest('id')->paginate(15);
         return view('documents.mine', compact('items'));
     }

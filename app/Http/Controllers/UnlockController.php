@@ -13,7 +13,7 @@ class UnlockController extends Controller
 {
     public function index(Request $request)
     {
-        $unlocks = Unlock::with('document:id,title,status')->where('user_id', $request->user()->id)
+        $unlocks = Unlock::with(['document.course:id,name', 'document.firstPreview'])->where('user_id', $request->user()->id)
             ->orderByDesc('created_at')->orderByDesc('id')->paginate(20);
 
         return view('documents.unlocked', compact('unlocks'));
