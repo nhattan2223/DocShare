@@ -20,7 +20,7 @@
   <div class="container-fluid">
     <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{{ $u ? $u->homeUrl() : '/' }}">
       <img src="{{ asset('images/logo.png') }}" class="brand-logo" alt="" onerror="this.style.display='none'">
-      <span>Không gian học tập</span>
+      <span>DocShare</span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="mainNav">

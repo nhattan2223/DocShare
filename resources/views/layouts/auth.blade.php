@@ -6,7 +6,7 @@
   <div class="card-body p-4 p-md-5">
     <a class="d-flex align-items-center gap-2 fw-bold text-body text-decoration-none mb-3" href="/">
       <img src="{{ asset('images/logo.png') }}" class="brand-logo" alt="" onerror="this.style.display='none'">
-      <span>Không gian học tập</span>
+      <span>DocShare</span>
     </a>
     @include('partials.flash')
     @yield('content')
