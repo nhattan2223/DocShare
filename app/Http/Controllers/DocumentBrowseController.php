@@ -4,14 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\CleansInput;
 use App\Models\{Course, Document, DocumentRating, Unlock, University};
-use App\Services\{DocumentViewService, StorageService};
+use App\Services\{DocumentViewService, RecommendationService, StorageService};
 use Illuminate\Http\Request;
 
 class DocumentBrowseController extends Controller
 {
     use CleansInput;
 
-    public function index(Request $r)
+    public function index(Request $r, RecommendationService $recommendations)
     {
         $this->clean($r, ['q']);
 
@@ -29,10 +29,12 @@ class DocumentBrowseController extends Controller
             ->when($r->sort === 'newest',
                 fn ($q) => $q->orderByDesc('approved_at')->orderByDesc('id'),
                 fn ($q) => $q->orderByDesc('quality_score')->orderByDesc('id'))
-            ->paginate(12)->appends($r->only(['q', 'university_id', 'course_id', 'sort']));
+            ->paginate(10)->appends($r->only(['q', 'university_id', 'course_id', 'sort']));
 
         return view('documents.index', [
             'docs' => $docs,
+            'recommended' => $recommendations->forUser($r->user()),
+            'courses' => Course::orderBy('name')->get(['id', 'university_id', 'name', 'code', 'status']),
             // Bộ lọc gồm cả trường ngừng hoạt động vì tài liệu của trường vẫn xem được.
             'universities' => University::orderBy('name')->get(['id', 'name', 'short_name', 'status']),
         ]);

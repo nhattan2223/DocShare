@@ -43,8 +43,9 @@ body {
   background: radial-gradient(ellipse at top right, var(--ds-soft), transparent 65%), var(--ds-hero);
 }
 .library-hero h1 { letter-spacing: -.035em; }
+.library-search-form { max-width: 44rem; }
+.library-search input { min-width: 0; }
 .library-search {
-  max-width: 44rem;
   border-radius: 1rem;
   box-shadow: 0 8px 24px -10px rgba(14, 165, 233, .25);
 }
