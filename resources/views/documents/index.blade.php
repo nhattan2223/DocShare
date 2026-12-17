@@ -5,7 +5,7 @@
 <div class="hero library-hero text-center mb-4">
   <h1 class="fw-bold mb-3">Bạn muốn học gì <span class="text-primary">hôm nay?</span></h1>
   <form action="{{ route('documents.index') }}" method="GET" class="library-search-form mx-auto">
-    <div class="library-search bg-body border d-flex align-items-center p-2">
+    <div class="library-search bg-body border d-flex align-items-center mx-auto p-2">
       <i class="bi bi-search text-body-secondary mx-2 d-none d-sm-inline" aria-hidden="true"></i>
       <input type="search" name="q" value="{{ request('q') }}" aria-label="Tìm tài liệu hoặc học phần" class="form-control border-0 shadow-none bg-transparent" placeholder="Tìm tài liệu hoặc học phần" maxlength="100">
       <button type="button" class="btn btn-light rounded-3 me-2" data-bs-toggle="collapse" data-bs-target="#library-filters" aria-controls="library-filters" aria-expanded="{{ $filtersOpen ? 'true' : 'false' }}" aria-label="Bộ lọc tài liệu" title="Bộ lọc tài liệu"><i class="bi bi-funnel" aria-hidden="true"></i></button>
