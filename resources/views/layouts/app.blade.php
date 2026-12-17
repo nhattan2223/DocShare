@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>@include('partials.head')</head>
-<body>
+<body class="d-flex flex-column">
 @php
   $u = auth()->user();
   $nav = match ($u?->role) {
@@ -64,15 +64,36 @@
     </div>
   </div>
 </nav>
-<main class="container-xxl py-4 px-lg-4">
+<main class="container-xxl flex-grow-1 py-4 px-lg-4">
   @include('partials.flash')
   @yield('content')
 </main>
-<footer class="border-top py-4">
-  <div class="container-xxl d-flex flex-wrap justify-content-center gap-3 small">
-    <span class="text-body-secondary">DocShare</span>
-    <a href="{{ route('privacy') }}">Chính sách quyền riêng tư</a>
-    <a href="{{ route('terms') }}">Điều khoản sử dụng</a>
+<footer class="border-top bg-body py-3 py-md-4">
+  <div class="container-xxl px-lg-4">
+    <div class="row gy-3 small">
+      <div class="col-md-2">
+        <a class="fw-bold fs-5 text-body text-decoration-none" href="{{ $u ? $u->homeUrl() : route('home') }}">DocShare</a>
+      </div>
+      <nav class="col-md-4" aria-label="Điều hướng cuối trang">
+        <h2 class="h6 mb-2">Điều hướng</h2>
+        <ul class="list-unstyled d-flex flex-wrap column-gap-3 row-gap-1 mb-0">
+          @foreach ($nav as [$href, $label])
+            <li><a href="{{ $href }}">{{ $label }}</a></li>
+          @endforeach
+        </ul>
+      </nav>
+      <div class="col-sm-6 col-md-3">
+        <h2 class="h6 mb-2">Chính sách</h2>
+        <ul class="list-unstyled d-grid gap-1 mb-0">
+          <li><a href="{{ route('privacy') }}">Chính sách quyền riêng tư</a></li>
+          <li><a href="{{ route('terms') }}">Điều khoản sử dụng</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-md-3">
+        <h2 class="h6 mb-2">Liên hệ</h2>
+        <a class="text-break" href="mailto:manhnt.25ds@vku.udn.vn">manhnt.25ds@vku.udn.vn</a>
+      </div>
+    </div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
